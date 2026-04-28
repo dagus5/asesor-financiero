@@ -752,7 +752,7 @@ function FormBiss({editItem, fuentes, onSave}) {
 }
 
 // ── MAIN APP ──────────────────────────────────────────────────────────────────
-export default function App() {
+export default function App({ user, onLogout }) {
   const [db, setDb] = useState(INIT);
   const [tab, setTab] = useState("dashboard");
   const [loaded, setLoaded] = useState(false);
@@ -985,10 +985,11 @@ Responde en español, directo y accionable. Cuando menciones una compra, indica 
             <div style={{width:30, height:30, background:T.blueBg, borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", fontSize:16, flexShrink:0}}>💰</div>
             <div style={{flex:1}}>
               <div style={{fontSize:14, fontWeight:500}}>Asesor Financiero Personal</div>
-              <div style={{fontSize:10, color:T.textSub}}>Riesgo: <span style={{color:riesgo.c, fontWeight:500}}>{riesgo.l}</span> · USD/PAB · Panamá</div>
+              <div style={{fontSize:10, color:T.textSub}}>Riesgo: <span style={{color:riesgo.c, fontWeight:500}}>{riesgo.l}</span>{user ? " · " + (user.user_metadata?.nombre || user.email?.split("@")[0]) : " · Panamá"}</div>
             </div>
             <button onClick={()=>setModal("tx")} style={{background:T.greenBg, border:`0.5px solid ${T.green}50`, color:T.green, padding:"6px 11px", borderRadius:8, cursor:"pointer", fontSize:12, fontWeight:500}}>+ Nuevo</button>
             <button onClick={()=>{setTab("asistente"); sendAI("Dame un análisis completo de mi situación financiera actual con recomendaciones accionables.");}} style={{background:T.blueBg, border:`0.5px solid ${T.blue}50`, color:T.blue, padding:"6px 11px", borderRadius:8, cursor:"pointer", fontSize:12, fontWeight:500}}>✨ IA</button>
+            {onLogout && <button onClick={onLogout} title="Cerrar sesión" style={{background:"none", border:`0.5px solid ${T.border}`, color:T.textSub, padding:"6px 9px", borderRadius:8, cursor:"pointer", fontSize:12}}>⎋</button>}
           </div>
           <div style={{display:"flex", gap:1, overflowX:"auto"}}>
             {TABS.map(t => <button key={t.id} onClick={()=>setTab(t.id)} style={{background:tab===t.id?T.blueBg:"transparent", border:"none", color:tab===t.id?T.blue:T.textSub, padding:"6px 9px", borderRadius:"6px 6px 0 0", cursor:"pointer", fontSize:10, fontWeight:tab===t.id?500:400, whiteSpace:"nowrap", flexShrink:0}}>{t.icon} {t.l}</button>)}
